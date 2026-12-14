@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Звёздный Новый год 2027!</title>
+<style>
+:root {
+  --green: #063d31;
+  --deep: #03271f;
+  --gold: #e8c878;
+  --light-gold: #fff0bd;
+  --white: #fffaf0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(ellipse at top, #17634d 0%, transparent 48%),
+    linear-gradient(150deg, #031f19, #07513e 55%, #021d17);
+  text-align: center;
+}
+body::before {
+  content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+  position: fixed;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  color: rgba(232,200,120,.35);
+  letter-spacing: 15px;
+  pointer-events: none;
+  z-index: 5;
+}
+.invitation {
+  width: min(920px, 94%);
+  margin: 24px auto;
+  padding: 55px 30px;
+  border: 2px solid var(--gold);
+  outline: 1px solid rgba(232,200,120,.35);
+  outline-offset: 7px;
+  background: linear-gradient(180deg, rgba(4,55,42,.94), rgba(2,35,27,.97));
+  box-shadow: 0 0 45px rgba(0,0,0,.45), inset 0 0 45px rgba(232,200,120,.06);
+  position: relative;
+  overflow: hidden;
+}
+.invitation::before, .invitation::after {
+  content: "✧";
+  position: absolute;
+  color: var(--gold);
+  font-size: 34px;
+}
+.invitation::before { top: 18px; left: 20px; }
+.invitation::after { bottom: 18px; right: 20px; }
+.logo {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 0 12px rgba(232,200,120,.3));
+}
+.organization {
+  color: var(--light-gold);
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+.small-line {
+  width: 110px;
+  height: 1px;
+  background: var(--gold);
+  margin: 24px auto;
+}
+.eyebrow {
+  color: var(--gold);
+  font-size: 17px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-top: 28px;
+}
+h1 {
+  color: var(--gold);
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.05;
+  margin: 18px 0;
+  text-shadow: 0 3px 18px rgba(232,200,120,.22);
+  font-weight: normal;
+}
+.year {
+  font-size: clamp(48px, 10vw, 90px);
+  color: var(--light-gold);
+  letter-spacing: 12px;
+  margin: 0 0 24px;
+}
+.intro {
+  max-width: 650px;
+  margin: 24px auto;
+  font-size: 21px;
+  line-height: 1.8;
+}
+.gold { color: var(--gold); }
+.section {
+  padding: 28px 10px;
+  border-top: 1px solid rgba(232,200,120,.35);
+  margin-top: 25px;
+}
+.section h2 {
+  color: var(--gold);
+  font-weight: normal;
+  font-size: clamp(25px, 5vw, 36px);
+  margin: 10px 0 20px;
+}
+.section p {
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 10px auto;
+}
+.date {
+  color: var(--light-gold);
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.5;
+}
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 25px auto;
+}
+.time-box {
+  min-width: 88px;
+  padding: 15px 10px;
+  border: 1px solid var(--gold);
+  background: rgba(0,0,0,.14);
+}
+.time-box strong {
+  display: block;
+  color: var(--gold);
+  font-size: 32px;
+  font-weight: normal;
+}
+.time-box span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.program-item {
+  max-width: 590px;
+  margin: 18px auto;
+  padding: 12px;
+  border-bottom: 1px solid rgba(232,200,120,.22);
+  font-size: 20px;
+  line-height: 1.6;
+}
+.program-item .symbol {
+  display: block;
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+.guest {
+  color: var(--light-gold);
+  font-size: clamp(22px, 4vw, 30px);
+  margin: 17px 0;
+  letter-spacing: 1px;
+}
+.button {
+  display: inline-block;
+  margin: 12px 7px;
+  padding: 14px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: linear-gradient(135deg, #f3d995, #c69b43);
+  color: #173b2e;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .25s;
+}
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px rgba(232,200,120,.25);
+}
+.music-note {
+  color: var(--light-gold);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.footer {
+  color: var(--gold);
+  font-size: 21px;
+  line-height: 1.7;
+  padding-top: 25px;
+}
+.snow {
+  color: rgba(255,240,189,.65);
+  font-size: 22px;
+  letter-spacing: 12px;
+  margin: 20px 0;
+}
+@media(max-width:600px) {
+  .invitation { padding: 40px 17px; }
+  .intro { font-size: 18px; }
+  .section p { font-size: 17px; }
+  .time-box { min-width: 70px; }
+  .time-box strong { font-size: 25px; }
+  .organization { font-size: 12px; letter-spacing: 2px; }
+}
+</style>
+</head>
+<body>
+
+<main class="invitation">
+
+  <img src="logo.png" alt="Логотип организации" class="logo">
+
+  <div class="organization">
+    Администрация ОО<br>
+    «РУКА В РУКЕ»
+  </div>
+
+  <div class="small-line"></div>
+
+  <div class="eyebrow">С радостью приглашает вас</div>
+
+  <h1>Звёздный<br>Новый год</h1>
+  <div class="year">2027</div>
+
+  <div class="snow">✦ ❄ ✧ ❄ ✦</div>
+
+  <p class="intro">
+    Время зажигать звёзды, встречать чудеса
+    и создавать незабываемые воспоминания!
+    <br><br>
+    Приглашаем вас провести этот волшебный вечер
+    в атмосфере праздника, музыки и ярких эмоций!
+  </p>
+
+  <section class="section">
+    <h2>✨ Дата нашей встречи ✨</h2>
+    <div class="date">26 декабря 2026 года</div>
+    <div class="date">19:00</div>
+    <p class="gold">Суббота • Вечер волшебства</p>
+
+    <div class="small-line"></div>
+    <h2>До встречи осталось</h2>
+
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>дней</span>
+      </div>
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>часов</span>
+      </div>
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>минут</span>
+      </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>секунд</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>📍 Место встречи</h2>
+    <p class="date">President City Hall</p>
+    <p>ул. Ауэзова, 24/3</p>
+    <a class="button"
+       href="https://www.google.com/maps/search/?api=1&query=President+City+Hall+ул.+Ауэзова+24%2F3"
+       target="_blank" rel="noopener">
+       Как добраться
+    </a>
+  </section>
+
+  <section class="section">
+    <h2>Программа вечера</h2>
+
+    <div class="program-item">
+      <span class="symbol">🎤 ✨</span>
+      <span class="gold">ВЕДУЩИЙ ВЕЧЕРА</span><br>
+      Шоумен №1 в Кыргызстане<br>
+      <strong class="guest">Бакыт Байсариев</strong>
+    </div>
+
+    <div class="program-item">
+      <span class="symbol">💃</span>
+      Интерактив и флешмоб<br>
+      от шоу-балета
+    </div>
+
+    <div class="program-item">
+      <span class="symbol">🥂</span>
+      Welcome-drink
+    </div>
+
+    <div class="program-item">
+      <span class="symbol">📸</span>
+      Праздничная фотозона
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Специальные гости</h2>
+    <div class="guest">МИРБЕК АТАБЕКОВ</div>
+    <div class="guest">JAX 02.14</div>
+    <div class="guest">FREEMAN 996</div>
+  </section>
+
+  <section class="section">
+    <h2>🎶 Музыка праздника</h2>
+    <p>Пусть новогоднее настроение начинается уже сейчас!</p>
+    <button class="button" id="musicButton" type="button">
+      ▶ Включить музыку
+    </button>
+    <div class="music-note">Нажмите, чтобы включить или остановить музыку</div>
+    <audio id="partyMusic" src="music.mp3" preload="none" loop></audio>
+  </section>
+
+  <div class="snow">✧ ✦ ❄ ✦ ✧</div>
+
+  <div class="footer">
+    Пусть Новый год принесёт<br>
+    счастье, радость и новые победы!
+    <br><br>
+    До встречи на празднике! ✨
+  </div>
+
+  <div class="small-line"></div>
+  <div class="organization">С любовью, «РУКА В РУКЕ»</div>
+
+</main>
+
+<script>
+const eventDate = new Date("2026-12-26T19:00:00+06:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  let distance = eventDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent = String(days).padStart(2, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const music = document.getElementById("partyMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = "Ⅱ Остановить музыку";
+    } catch (error) {
+      musicButton.textContent = "Не удалось включить музыку";
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = "▶ Включить музыку";
+  }
+});
+
+music.addEventListener("ended", () => {
+  musicButton.textContent = "▶ Включить музыку";
+});
+</script>
+
+</body>
+</html>
